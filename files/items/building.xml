@@ -1,0 +1,45 @@
+<!--
+	The room shell (a rectangular bedroom).
+
+	A PixelSceneComponent "stamps" three PNGs into the world at once, then the
+	short LifetimeComponent removes this helper entity (its only job is to paint
+	the room). A pixel scene is the same tech the game uses for special places
+	(the starting mountain, holy mountains, ...): solid pixels of the PNGs become
+	real terrain / decoration.
+
+	The three 160x80 PNGs are LOCAL, so you can repaint the room without touching
+	game files. They must stay the same size and line up with each other. The room
+	is a plain rectangle: a solid wood shell around a walkable air interior.
+	  - pixel_scene            -> cabin.png            : MATERIALS. A pixel's colour
+	                              picks a material via its wang_color in
+	                              data/materials.xml. Only 3 colours are used:
+	                                #413f24 = wood_static (the solid wall/floor/roof),
+	                                #000042 = air         (the walkable interior),
+	                                #000000 = black       (outside: terrain untouched).
+	  - pixel_scene_visual     -> cabin_visual.png     : the drawn LOOK painted over
+	                              the wood shell (planks, shading); interior is clear.
+	  - pixel_scene_background -> cabin_background.png  : the BACKGROUND behind the
+	                              room: papered wall with pixel details (a night
+	                              window, a shelf of books, a framed picture, a wall
+	                              sconce, a baseboard).
+
+	offset_x / offset_y shift the stamp so it is centred on the thrown item
+	(the PNGs are 160x80, so -80 / -60 roughly centres them on the ground).
+	skip_biome_checks="1" forces the scene to appear anywhere, ignoring the biome.
+-->
+
+<Entity>
+	<PixelSceneComponent
+		pixel_scene="mods/NoitaComplexeItemTemplate/files/items/building/cabin.png"
+		pixel_scene_visual="mods/NoitaComplexeItemTemplate/files/items/building/cabin_visual.png"
+		pixel_scene_background="mods/NoitaComplexeItemTemplate/files/items/building/cabin_background.png"
+		offset_x="-80"
+		offset_y="-60"
+		skip_biome_checks="1"
+		>
+	</PixelSceneComponent>
+	<LifetimeComponent
+		lifetime="2"
+		>
+	</LifetimeComponent>
+</Entity>

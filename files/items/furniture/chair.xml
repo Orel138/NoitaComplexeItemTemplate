@@ -1,0 +1,32 @@
+<!--
+	Cabin furniture: a wooden chair (LOCAL copy).
+
+	HOW NOITA FURNITURE WORKS
+	Simple furniture is a physics prop whose SHAPE and SPRITE are the SAME PNG:
+	the game reads the opaque pixels of the image both to draw it and to build its
+	2D physics body. So one local PNG is all you need per piece.
+
+	It inherits data/entities/base_item_physics2.xml, which already provides:
+	  - PhysicsBody2Component        : makes it a movable rigid body
+	  - PhysicsImageShapeComponent   : the root shape, here overridden to point at
+	                                   our own image and pick a physics material.
+
+	Fields you will change per piece:
+	  - image_file : the LOCAL sprite/shape PNG (in furniture/gfx/). Repaint it to
+	                 restyle the piece; keep the background fully transparent.
+	  - material   : the physical material of the body. It decides weight, sound and
+	                 how it breaks/burns. Common values:
+	                   wood_prop   -> light, flammable (chairs, tables, shelves)
+	                   metal_prop  -> heavier, clangs (stools, frames)
+	                   rock_box2d  -> heavy stone (stone tables, statues)
+-->
+
+<Entity name="cabin_chair" tags="noitacomplexe_furniture">
+	<Base file="data/entities/base_item_physics2.xml">
+		<PhysicsImageShapeComponent
+			image_file="mods/NoitaComplexeItemTemplate/files/items/furniture/gfx/chair.png"
+			material="wood_prop"
+			>
+		</PhysicsImageShapeComponent>
+	</Base>
+</Entity>

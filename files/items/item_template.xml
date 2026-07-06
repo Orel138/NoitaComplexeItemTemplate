@@ -1,0 +1,159 @@
+<!--
+
+	Throwable "Pocket Cabin" item, modelled on the game's Kammi / Safe Haven.
+
+	Flow:
+	  1. It is a physical, pickable, throwable item (base_item_projectile + the
+	     Physics* components below).
+	  2. When thrown, item_template_throw.lua records WHEN it was thrown and the
+	     player's max HP into the two VariableStorageComponents.
+	  3. item_template_spawn.lua runs every frame and, a couple of seconds after
+	     the throw, plays a buildup aura and then raises the cabin (building.xml),
+	     its furniture and a healing reward, before destroying this item.
+
+	Paths point at mods/NoitaComplexeItemTemplate/... because a mod's own files are
+	referenced by their full path.
+
+ -->
+
+<Entity tags="hittable,teleportable_NOT,item_physics" >
+	<Base file="data/entities/base_item_projectile.xml" />
+
+	<!-- physical presence -->
+
+	<PhysicsBodyComponent
+		_tags="enabled_in_world"
+		uid="1"
+		allow_sleep="1"
+		angular_damping="1.6"
+		linear_damping="0.8"
+		fixed_rotation="0"
+		is_bullet="1"
+		auto_clean="0"
+		on_death_leave_physics_body="1"
+		hax_fix_going_through_ground="1"
+		>
+	</PhysicsBodyComponent>
+
+	<PhysicsImageShapeComponent
+		body_id="1"
+		centered="1"
+		image_file="mods/NoitaComplexeItemTemplate/files/items/item_template.png"
+		material="item_box2d"
+		>
+	</PhysicsImageShapeComponent>
+
+	<PhysicsThrowableComponent
+		max_throw_speed="180"
+		throw_force_coeff="1.25"
+		min_torque="4"
+		max_torque="10"
+		>
+	</PhysicsThrowableComponent>
+
+	<VelocityComponent
+		_tags="enabled_in_world"
+		>
+	</VelocityComponent>
+
+	<!-- cabin-in-a-box functionality -->
+
+	<!-- player's max HP at throw time, used to scale the healing reward -->
+	<VariableStorageComponent
+		_tags="enabled_in_world"
+		name="player_hp"
+		value_float="4.0" >
+	</VariableStorageComponent>
+
+	<!-- frame the item was thrown on (-1 = not thrown yet) -->
+	<VariableStorageComponent
+		_tags="enabled_in_world"
+		name="throw_time"
+		value_int="-1" >
+	</VariableStorageComponent>
+
+	<LuaComponent
+		_tags="enabled_in_world"
+		script_source_file="mods/NoitaComplexeItemTemplate/files/items/item_template_spawn.lua"
+		execute_every_n_frame="1"
+		>
+	</LuaComponent>
+
+	<LuaComponent
+		script_throw_item="mods/NoitaComplexeItemTemplate/files/items/item_template_throw.lua"
+		execute_every_n_frame="-1" >
+	</LuaComponent>
+
+	<!-- item -->
+
+	<SpriteComponent
+		_tags="enabled_in_hand"
+		_enabled="0"
+		offset_x="6"
+		offset_y="6"
+		image_file="mods/NoitaComplexeItemTemplate/files/items/item_template.png"
+		>
+	</SpriteComponent>
+
+	<ItemComponent
+		_tags="enabled_in_world"
+		item_name="$item_itemtemplate"
+		max_child_items="0"
+		is_pickable="1"
+		is_equipable_forced="1"
+		ui_sprite="mods/NoitaComplexeItemTemplate/files/items/item_template.png"
+		ui_description="$item_description_itemtemplate"
+		preferred_inventory="QUICK"
+		>
+	</ItemComponent>
+
+	<UIInfoComponent
+		_tags="enabled_in_world"
+		name="$item_itemtemplate">
+	</UIInfoComponent>
+
+	<!-- warm sparks that only emit after the item is thrown -->
+	<ParticleEmitterComponent
+		_tags="enabled_on_throw"
+		_enabled="0"
+		emitted_material_name="spark_yellow"
+		gravity.y="0.0"
+		lifetime_min="8"
+		lifetime_max="15"
+		count_min="1"
+		count_max="1"
+		render_on_grid="1"
+		collide_with_grid="0"
+		collide_with_gas_and_fire="0"
+		fade_based_on_lifetime="1"
+		area_circle_radius.min="0"
+		area_circle_radius.max="3"
+		airflow_force="0.251"
+		airflow_time="1.01"
+		airflow_scale="0.05"
+		emission_interval_min_frames="1"
+		emission_interval_max_frames="1"
+		emit_cosmetic_particles="1"
+		is_emitting="1" >
+	</ParticleEmitterComponent>
+
+	<AbilityComponent
+		ui_name="$item_itemtemplate"
+		throw_as_item="1"
+		>
+		<gun_config
+			deck_capacity="0">
+		</gun_config>
+	</AbilityComponent>
+
+	<!-- FX: a warm glow -->
+
+	<LightComponent
+		_tags="enabled_in_world,enabled_in_hand"
+		radius="64"
+		r="255"
+		g="170"
+		b="60"
+		>
+	</LightComponent>
+</Entity>

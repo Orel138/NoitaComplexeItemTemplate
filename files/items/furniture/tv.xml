@@ -1,0 +1,57 @@
+<!--
+	Cabin furniture: an ANIMATED television (replaces the old stone table).
+
+	Two Noita gotchas shape this file:
+
+	1. base_item_physics2.xml self-destructs. Its PhysicsBody2Component has
+	   kill_entity_after_initialized="1": the entity is destroyed the moment its
+	   body is built, leaving only the bare physics body. That would kill our
+	   animated sprite and light one frame after spawn. So we override the flag to
+	   "0" and the entity STAYS ALIVE (like the game's base_chain_torch), keeping
+	   its transform glued to the simulated body so the picture and glow ride along
+	   as the set is shoved.
+
+	2. A non-empty SpriteComponent HIDES the physics image. Once an entity has a
+	   real SpriteComponent, the engine draws that sprite instead of the
+	   PhysicsImageShapeComponent's image (confirmed by the game's mimic_physics,
+	   whose SpriteComponent is left empty on purpose so its physics image shows).
+	   So here the roles are split cleanly:
+	     - PhysicsImageShapeComponent -> gfx/tv.png : INVISIBLE, collision only.
+	     - SpriteComponent -> gfx/tv_anim.xml : the VISIBLE, looping full TV
+	       (box + flickering screen), 24x20 frames centred to match the body.
+	   A LightComponent casts the set's blue-white glow into the room.
+
+	Material "metal_prop": heavier than wood, clangs when hit.
+-->
+
+<Entity name="cabin_tv" tags="noitacomplexe_furniture">
+	<Base file="data/entities/base_item_physics2.xml">
+		<PhysicsBody2Component
+			kill_entity_after_initialized="0"
+			>
+		</PhysicsBody2Component>
+		<PhysicsImageShapeComponent
+			image_file="mods/NoitaComplexeItemTemplate/files/items/furniture/gfx/tv.png"
+			material="metal_prop"
+			>
+		</PhysicsImageShapeComponent>
+	</Base>
+
+	<SpriteComponent
+		image_file="mods/NoitaComplexeItemTemplate/files/items/furniture/gfx/tv_anim.xml"
+		rect_animation="on"
+		next_rect_animation="on"
+		offset_x="0"
+		offset_y="0"
+		z_index="-1"
+		>
+	</SpriteComponent>
+
+	<LightComponent
+		radius="48"
+		r="120"
+		g="190"
+		b="230"
+		>
+	</LightComponent>
+</Entity>

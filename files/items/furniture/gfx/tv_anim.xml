@@ -1,0 +1,32 @@
+<!--
+	Sprite metadata for the television's VISIBLE look (the whole set, animated).
+
+	In Noita, once an entity carries a non-empty SpriteComponent the engine draws
+	that sprite and stops drawing the PhysicsImageShapeComponent image (which then
+	only provides the collision shape). So this sprite has to paint the ENTIRE TV,
+	not just the glass: each of the four full-canvas frames (24x20) shows the CRT
+	box plus one step of the flickering picture.
+
+	The single "on" animation loops forever. offset (12,10) is the frame centre,
+	matching the body's centered physics shape so the set stays aligned as it is
+	shoved around. Repaint the frames to restyle the set or change the picture.
+-->
+
+<Sprite
+	filename="mods/NoitaComplexeItemTemplate/files/items/furniture/gfx/tv_anim.png"
+	offset_x="12"
+	offset_y="10"
+	default_animation="on" >
+
+	<RectAnimation
+		name="on"
+		pos_x="0"
+		pos_y="0"
+		frame_count="4"
+		frame_width="24"
+		frame_height="20"
+		frame_wait="0.12"
+		frames_per_row="4"
+		loop="1" >
+	</RectAnimation>
+</Sprite>

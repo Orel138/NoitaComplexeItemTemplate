@@ -1,0 +1,17 @@
+<!--
+	Cabin furniture: a dresser (LOCAL copy). See chair.xml for the full explanation
+	of how furniture works.
+
+	"wood_prop" makes it a light, flammable wooden cabinet. Repaint
+	furniture/gfx/dresser.png to restyle it.
+-->
+
+<Entity name="cabin_dresser" tags="noitacomplexe_furniture">
+	<Base file="data/entities/base_item_physics2.xml">
+		<PhysicsImageShapeComponent
+			image_file="mods/NoitaComplexeItemTemplate/files/items/furniture/gfx/dresser.png"
+			material="wood_prop"
+			>
+		</PhysicsImageShapeComponent>
+	</Base>
+</Entity>
